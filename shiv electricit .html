@@ -1,0 +1,254 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiv Lighting & Decoration</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a);
+color:white;
+}
+
+/* HEADER */
+.header{
+text-align:center;
+padding:60px 20px;
+background:linear-gradient(135deg,#0ea5e9,#6366f1);
+cursor:pointer;
+}
+
+.header h1{
+font-size:34px;
+}
+
+.header p{
+opacity:0.9;
+}
+
+/* SECTION */
+.section{
+padding:30px;
+text-align:center;
+animation:fade 1s ease;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+/* CARD */
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+animation:float 4s ease-in-out infinite;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #38bdf8;
+}
+
+/* ANIMATIONS */
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1;}
+}
+
+/* INFO */
+.info{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+line-height:1.8;
+text-align:left;
+}
+
+/* FORM */
+input,textarea{
+width:90%;
+margin:10px;
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+/* BUTTON */
+button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#38bdf8;
+cursor:pointer;
+}
+
+/* MAP */
+iframe{
+width:100%;
+height:250px;
+border:0;
+margin-top:10px;
+border-radius:15px;
+}
+
+/* ADMIN */
+.admin{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#020617;
+padding:20px;
+overflow:auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header" onclick="tapAdmin()">
+<h1 id="shopName">✨ Shiv Lighting & Decoration</h1>
+<p id="shopTag">Lighting & Decoration for All Occasions</p>
+</div>
+
+<!-- SERVICES -->
+<div class="section">
+<h2>🎉 Our Services</h2>
+
+<div class="grid">
+<div class="card">💃 Dandiya Ras Lighting</div>
+<div class="card">💍 Wedding Decoration</div>
+<div class="card">🎤 Lok Dayra Setup</div>
+<div class="card">🏮 Festival Lighting</div>
+<div class="card">🏟 Venue Decoration</div>
+<div class="card">✨ Custom Light Design</div>
+</div>
+
+</div>
+
+<!-- SHOP INFO -->
+<div class="section">
+<h2>🏪 Shop Information</h2>
+
+<div class="info" id="info">
+
+<p><b>🏪 Shop Name:</b><br>
+Shiv Lighting and Decoration</p>
+
+<p><b>✨ About:</b><br>
+We provide professional lighting and decoration services for your auspicious occasions like Dandiya Ras, Weddings, Lok Dayra, Loti festivals and more.</p>
+
+<p><b>📍 Address:</b><br>
+Jam Rawal Subhashbhai Varotaria,<br>
+In front of Banch School</p>
+
+<p><b>📞 Contact Person:</b><br>
+Sahulbhai Varotaria</p>
+
+<p><b>📱 Mobile:</b><br>84691 60361
+</p>
+
+<p><b>🕒 Availability:</b><br>
+All days available for booking</p>
+
+<p><b>⭐ Speciality:</b><br>
+Creative lighting setup and full event decoration</p>
+
+</div>
+
+<button onclick="direction()">📍 Get Directions</button>
+
+<iframe src="https://maps.google.com/maps?q=Gujarat&output=embed"></iframe>
+</div>
+
+<!-- CONTACT -->
+<div class="section">
+<h2>📄 Contact / Booking</h2>
+
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Phone Number">
+<textarea id="msg" placeholder="Event details (date, place, type)"></textarea>
+
+<button onclick="send()">📲 Send Booking Request</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin" id="adminPanel">
+<h2>Admin Panel</h2>
+
+<input id="editName" placeholder="Shop Name">
+<input id="editTag" placeholder="Tagline">
+<textarea id="editInfo" placeholder="Shop Info"></textarea>
+
+<button onclick="save()">Save</button>
+<button onclick="closeAdmin()">Close</button>
+</div>
+
+<script>
+
+/* SECRET ADMIN */
+let tapCount=0;
+function tapAdmin(){
+tapCount++;
+if(tapCount==3){
+adminPanel.style.display="block";
+tapCount=0;
+}
+}
+
+/* SAVE */
+function save(){
+localStorage.setItem("name",editName.value);
+localStorage.setItem("tag",editTag.value);
+localStorage.setItem("info",editInfo.value);
+load();
+}
+
+/* LOAD */
+function load(){
+shopName.innerText=localStorage.getItem("name")||"Shiv Lighting & Decoration";
+shopTag.innerText=localStorage.getItem("tag")||"Lighting & Decoration for All Occasions";
+info.innerHTML=localStorage.getItem("info")||info.innerHTML;
+}
+load();
+
+/* WHATSAPP BOOKING */
+function send(){
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let msg=document.getElementById("msg").value;
+
+let text="Booking Request:%0AName: "+name+"%0APhone: "+phone+"%0ADetails: "+msg;
+
+window.open("https://wa.me/91XXXXXXXXXX?text="+text);
+}
+
+/* MAP */
+function direction(){
+window.open("https://www.google.com/maps/dir/?api=1&destination=Gujarat");
+}
+
+function closeAdmin(){
+adminPanel.style.display="none";
+}
+
+</script>
+
+</body>
+</html>
